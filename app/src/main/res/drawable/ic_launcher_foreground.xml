@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108"
+    android:tint="#FFFFFF">
+
+    <!-- Play button triangle (Nemo fish shape simplified) -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M38,30 L78,54 L38,78 Z"/>
+
+    <!-- Small wave decoration -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M30,85 Q42,80 54,85 Q66,90 78,85"
+        android:strokeWidth="2"
+        android:strokeColor="@android:color/white"
+        android:fillAlpha="0.5"/>
+</vector>
