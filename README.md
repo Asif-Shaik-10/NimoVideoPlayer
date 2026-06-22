@@ -1,23 +1,19 @@
-# 🐟 Nemo Video Player
+# Nemo Video Player
 
-A production-ready Android video player inspired by MX Player, built with modern Android development best practices.
+An Android video player app built with Kotlin and Jetpack Compose. Think of it as an MX Player alternative — supports most common video formats, gesture controls, subtitles, and has a built-in monetization system.
 
-## 🏗️ Tech Stack
+## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| **Kotlin** | Primary language |
-| **Jetpack Compose** | UI framework (Material Design 3) |
-| **Media3 ExoPlayer** | Video playback engine |
-| **Hilt** | Dependency injection |
-| **Room** | Local database (history, favorites) |
-| **DataStore** | Preferences storage |
-| **Navigation Compose** | Screen navigation |
-| **Coil** | Image/thumbnail loading |
-| **Google AdMob** | Ad monetization |
-| **Google Play Billing** | In-app purchases |
+- **Kotlin** + **Jetpack Compose** (Material Design 3)
+- **Media3 ExoPlayer** for video playback
+- **Hilt** for dependency injection
+- **Room** for local database (watch history, favorites)
+- **DataStore** for preferences
+- **Navigation Compose** for routing
+- **Coil** for thumbnails
+- **Google AdMob** + **Play Billing** for monetization
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 com.nemo.videoplayer/
@@ -53,126 +49,78 @@ com.nemo.videoplayer/
 └── util/                         # Feature flags, permissions
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- **Android Studio** Ladybug (2024.2.1) or later
-- **JDK 17**
-- **Android SDK 35**
-- **Min SDK 26** (Android 8.0+)
 
-### Setup Steps
+- Android Studio Ladybug (2024.2.1) or later
+- JDK 17
+- Android SDK 35 (min SDK 26, so Android 8.0+)
 
-1. **Clone/Open the project** in Android Studio
-2. **Sync Gradle** — Android Studio will download all dependencies
-3. **Run on device/emulator** — `Run > Run 'app'`
+### Setup
 
-### API Keys Configuration
+1. Clone or open the project in Android Studio
+2. Let Gradle sync and pull dependencies
+3. Hit Run on a device or emulator
 
-#### AdMob (Required for ads)
-The project uses **Google's test ad IDs** by default. For production:
+### API Keys
 
-1. Create an AdMob account at [admob.google.com](https://admob.google.com)
-2. Create an app and get your App ID
-3. Replace in `app/build.gradle.kts`:
-   ```kotlin
-   manifestPlaceholders["admobAppId"] = "YOUR_REAL_APP_ID"
-   ```
-4. Replace ad unit IDs in `AdManager.kt`:
-   ```kotlin
-   const val BANNER_AD_ID = "your-banner-id"
-   const val INTERSTITIAL_AD_ID = "your-interstitial-id"
-   const val REWARDED_AD_ID = "your-rewarded-id"
-   ```
+**AdMob** — The project ships with Google's test ad IDs so it works out of the box. For production, swap them out:
 
-#### Google Play Billing (Required for IAP)
+- Get an App ID from [admob.google.com](https://admob.google.com)
+- Update `app/build.gradle.kts`:
+  ```kotlin
+  manifestPlaceholders["admobAppId"] = "YOUR_REAL_APP_ID"
+  ```
+- Update the ad unit IDs in `AdManager.kt`:
+  ```kotlin
+  const val BANNER_AD_ID = "your-banner-id"
+  const val INTERSTITIAL_AD_ID = "your-interstitial-id"
+  const val REWARDED_AD_ID = "your-rewarded-id"
+  ```
 
-1. Configure products in [Google Play Console](https://play.google.com/console):
-   - In-app product: `nemo_premium_lifetime`
-   - Subscriptions: `nemo_premium_monthly`, `nemo_premium_yearly`
-2. Set prices and descriptions in Play Console
-3. Product IDs are already configured in `BillingManager.kt`
+**Google Play Billing** — Set up products in [Google Play Console](https://play.google.com/console):
+- In-app product: `nemo_premium_lifetime`
+- Subscriptions: `nemo_premium_monthly`, `nemo_premium_yearly`
+- Product IDs are already wired up in `BillingManager.kt`
 
-#### Firebase Analytics (Optional)
+**Firebase Analytics (optional)** — If you want analytics, create a project at [Firebase Console](https://console.firebase.google.com), drop `google-services.json` into `app/`, and uncomment the Firebase dependencies in `app/build.gradle.kts`.
 
-1. Create a project at [Firebase Console](https://console.firebase.google.com)
-2. Download `google-services.json` and place in `app/` directory
-3. Uncomment in `app/build.gradle.kts`:
-   ```kotlin
-   alias(libs.plugins.google.services)
-   // and
-   implementation(platform(libs.firebase.bom))
-   implementation(libs.firebase.analytics)
-   ```
+## Features
 
-## 🎬 Features
+**Video Playback** — Supports MP4, MKV, AVI, MOV, FLV, WMV with both hardware and software decoding. Playback speed from 0.25x to 2.0x, audio track selection, resume from last position, and URL streaming.
 
-### Video Playback
-- ✅ Multi-format: MP4, MKV, AVI, MOV, FLV, WMV
-- ✅ Hardware + software decoding
-- ✅ Speed control (0.25x – 2.0x)
-- ✅ Audio track selection
-- ✅ Resume from last position
-- ✅ URL streaming
+**Gesture Controls** — Swipe left side of screen for brightness, right side for volume, horizontal swipe to seek. Double tap to skip forward/back 10 seconds. There's also a lock screen mode to prevent accidental touches.
 
-### Gesture Controls
-- ✅ Left swipe ↕ → Brightness
-- ✅ Right swipe ↕ → Volume
-- ✅ Horizontal swipe → Seek
-- ✅ Double tap → Forward/Rewind 10s
-- ✅ Lock screen mode
+**Subtitles** — Supports SRT, SUB, and TXT formats. You can adjust sync timing and customize font, size, and color.
 
-### Subtitles
-- ✅ SRT, SUB, TXT formats
-- ✅ Sync adjustment
-- ✅ Customizable font, size, color
+**File Management** — Auto-scans the device for videos, lets you browse by folder, search, view recently played, mark favorites, and sort by name/date/size/duration.
 
-### File Management
-- ✅ Auto scan device videos
-- ✅ Folder-wise browsing
-- ✅ Search videos
-- ✅ Recently played
-- ✅ Favorites system
-- ✅ Sort by name/date/size/duration
+**UI** — Material Design 3 with dark and light modes. Ships with an ocean blue and a black theme. Has onboarding screens, bottom navigation, and video thumbnail previews.
 
-### UI/UX
-- ✅ Material Design 3
-- ✅ Dark + Light mode
-- ✅ Ocean blue + black theme
-- ✅ Onboarding screens
-- ✅ Bottom navigation
-- ✅ Thumbnail previews
+**Monetization** — AdMob integration (banner, interstitial, rewarded ads) plus Google Play Billing for premium upgrades (lifetime purchase + monthly/yearly subscriptions). Premium users get an ad-free experience.
 
-### Monetization
-- ✅ AdMob (banner, interstitial, rewarded)
-- ✅ Google Play Billing (lifetime + subscriptions)
-- ✅ Premium feature gating
-- ✅ Ads skip for premium users
+**Other stuff** — Background audio playback, sleep timer, in-app review prompts, share functionality, and a feature flags system for toggling things on/off.
 
-### Bonus
-- ✅ Background audio playback
-- ✅ Sleep timer
-- ✅ Rate Us (In-App Review API)
-- ✅ Share App
-- ✅ Feature flags system
+## Revenue Notes
 
-## 💰 Revenue Optimization Strategies
+A few things I've baked in for monetization:
 
-1. **Interstitial frequency**: Show every 3rd video open (not during playback)
-2. **Rewarded ads**: Offer temporary premium features for watching ads
-3. **Premium CTA**: Premium card on settings + lock-screen premium badge
-4. **Tiered pricing**: Lifetime ($9.99), Monthly ($1.99), Yearly ($14.99)
-5. **Trial period**: Consider 7-day free trial for subscriptions
+- Interstitial ads show every 3rd video open (never during playback — that would be annoying)
+- Rewarded ads let users unlock temporary premium features
+- There's a premium CTA on the settings screen and a badge on the lock screen
+- Pricing is tiered: lifetime ($9.99), monthly ($1.99), yearly ($14.99)
+- Could add a 7-day free trial for subscriptions down the line
 
-## 🎨 UI Improvement Suggestions
+## Ideas for Later
 
-1. **Video collections/playlists** — Let users create custom playlists
-2. **Mini-player** — Floating mini-player when browsing while something plays
-3. **Cloud backup** — Sync favorites and history across devices
-4. **Cast support** — Chromecast/DLNA streaming
-5. **Equalizer** — Audio equalizer with presets
-6. **Video info** — Detailed metadata (codec, bitrate, FPS)
+- Video playlists / collections
+- Floating mini-player while browsing
+- Cloud backup for favorites and history
+- Chromecast / DLNA support
+- Audio equalizer with presets
+- Detailed video metadata (codec, bitrate, FPS)
 
-## 📄 License
+## License
 
-Copyright © 2024 Nemo Video Player. All rights reserved.
+Copyright 2024 Nemo Video Player. All rights reserved.
